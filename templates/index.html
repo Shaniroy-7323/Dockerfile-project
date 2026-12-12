@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Daily Quotes</title>
+
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
+
+  <body>
+    <main class="card">
+      <p class="label">DAILY QUOTE GENERATOR</p>
+
+      <h1>Shani Roy</h1>
+
+      <div class="quote-box">
+        <p class="quote">“{{ quote }}”</p>
+      </div>
+
+      <a class="button" href="{{ url_for('home', previous=quote) }}">
+        New Quote
+      </a>
+
+      <p class="footer">Python · Flask · Docker</p>
+    </main>
+  </body>
+</html>
