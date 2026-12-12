@@ -1,10 +1,10 @@
-FROM python3.12-slim
+FROM python:3.12-slim
 
 WORKDIR /app
 
 COPY requirments.txt .
 
-RUN pip install --no-chache-dir requirments.txt
+RUN pip install --no-cache-dir -r requirments.txt
 
 COPY . .
 
