@@ -1,32 +1,18 @@
-<!doctype html>
-<html lang="en">
-  <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<main class="card">
+  <p class="label">DAILY QUOTE GENERATOR</p>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
 
-    <title>Daily Quotes</title>
+  <span class="version">Version {{ version }}</span>
 
-    <link
-      rel="stylesheet"
-      href="{{ url_for('static', filename='style.css') }}"
-    />
-  </head>
+  <h1>Shani Roy</h1>
 
-  <body>
-    <main class="card">
-      <p class="label">DAILY QUOTE GENERATOR</p>
+  <div class="quote-box">
+    <p class="quote">“{{ quote }}”</p>
+  </div>
 
-      <h1>Shani Roy</h1>
+  <a class="button" href="{{ url_for('home', previous=quote) }}"> New Quote </a>
 
-      <div class="quote-box">
-        <p class="quote">“{{ quote }}”</p>
-      </div>
+  <p class="counter">Total Quotes Available: {{ total_quotes }}</p>
 
-      <a class="button" href="{{ url_for('home', previous=quote) }}">
-        New Quote
-      </a>
-
-      <p class="footer">Python · Flask · Docker</p>
-    </main>
-  </body>
-</html>
+  <p class="footer">Python · Flask · Docker · DevOps</p>
+</main>

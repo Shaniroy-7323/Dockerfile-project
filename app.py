@@ -11,10 +11,15 @@ quotes = [
     "Build, break, learn, repeat.",
     "Progress is better than perfection.",
     "Dream big, start small.",
-    "Never stop learning.",
     "Discipline is the key to success.",
+    "Never stop learning.",
     "Believe in yourself.",
-    "Your future depends on what you do today."
+    "Success requires patience.",
+    "Your only limit is your mindset.",
+    "Stay focused and keep growing.",
+    "Make every day count.",
+    "Failure is part of learning.",
+    "Work hard, stay humble."
 ]
 
 @app.route("/")
@@ -26,12 +31,12 @@ def home():
         if quote != previous_quote
     ]
 
-    new_quote = random.choice(available_quotes)
-
     return render_template(
         "index.html",
-        quote=new_quote
+        quote=random.choice(available_quotes),
+        total_quotes=len(quotes),
+        version="2.0"
     )
 
 if __name__ == "__main__":
-    app.run(host="0.0.0.0", port=5001, debug=True)
+    app.run(host="0.0.0.0", port=5001)

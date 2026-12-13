@@ -76,3 +76,36 @@ h1 {
     font-size: 13px;
     color: hsl(215, 84%, 46%);
 }
+
+body {
+    background: linear-gradient(135deg, #020617, #312e81);
+}
+
+.card {
+    border: 1px solid #818cf8;
+}
+
+.version {
+    display: inline-block;
+    background: #4338ca;
+    color: white;
+    padding: 6px 15px;
+    border-radius: 20px;
+    font-size: 12px;
+    margin-bottom: 20px;
+}
+
+.counter {
+    margin-top: 25px;
+    font-size: 14px;
+    color: #a5b4fc;
+}
+
+.button {
+    background: #818cf8;
+    color: white;
+}
+
+.button:hover {
+    background: #6366f1;
+}
