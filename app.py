@@ -1,5 +1,5 @@
 
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, jsonify
 import random
 
 app = Flask(__name__)
@@ -22,21 +22,41 @@ quotes = [
     "Work hard, stay humble."
 ]
 
-@app.route("/")
-def home():
-    previous_quote = request.args.get("previous")
 
+def generate_quote(previous=None):
     available_quotes = [
         quote for quote in quotes
-        if quote != previous_quote
+        if quote != previous
     ]
+
+    return random.choice(available_quotes or quotes)
+
+
+@app.route("/")
+def home():
+    previous = request.args.get("previous")
 
     return render_template(
         "index.html",
-        quote=random.choice(available_quotes),
+        quote=generate_quote(previous),
         total_quotes=len(quotes),
-        version="3.0"
+        version="4.0"
     )
+
+
+@app.route("/api/quote")
+def quote_api():
+    previous = request.args.get("previous")
+
+    response = jsonify({
+        "quote": generate_quote(previous),
+        "total_quotes": len(quotes)
+    })
+
+    response.headers["Cache-Control"] = "no-store"
+
+    return response
+
 
 if __name__ == "__main__":
     app.run(host="0.0.0.0", port=5001)

@@ -2,9 +2,10 @@
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
+
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-    <title>QuoteFlow | Daily Quote Generator</title>
+    <title>QuoteFlow | Find Your Inspiration</title>
 
     <link
       rel="stylesheet"
@@ -13,16 +14,17 @@
   </head>
 
   <body>
-    <!-- NEW NAVBAR -->
+    <!-- NAVBAR -->
 
     <header class="navbar">
       <a class="nav-brand" href="{{ url_for('home') }}">
         <span class="nav-logo">❝</span>
-        <span>Quote<span class="brand-accent">Flow.</span></span>
+
+        <span> Quote<span class="brand-accent">Flow.</span> </span>
       </a>
 
       <nav class="nav-links" aria-label="Main navigation">
-        <a href="{{ url_for('home') }}" class="nav-active"> Home </a>
+        <a href="{{ url_for('home') }}" class="nav-active">Home</a>
 
         <a href="#quotes">Quotes</a>
 
@@ -31,40 +33,100 @@
 
       <div class="nav-version">
         <span class="status-dot"></span>
-        v{{ version }}
+        V{{ version }}
       </div>
     </header>
 
-    <!-- EXISTING QUOTE CARD -->
+    <!-- HERO SECTION -->
 
-    <div class="page-content">
-      <main class="card" id="quotes">
-        <p class="label">DAILY QUOTE GENERATOR</p>
+    <main class="hero">
+      <!-- BACKGROUND IMAGE -->
 
-        <span class="version"> Version {{ version }} </span>
+      <div class="hero-image"></div>
 
-        <h1>Shani Roy</h1>
+      <!-- LEFT SIDE CAPTION -->
+
+      <div class="image-caption">
+        <span class="caption-line"></span>
+        <p>A MOMENT OF INSPIRATION</p>
+      </div>
+
+      <!-- RIGHT SIDE CONTENT -->
+
+      <section class="hero-content" id="quotes">
+        <p class="label">YOUR DAILY INSPIRATION</p>
+
+        <h1>
+          Find your
+          <span>inspiration.</span>
+        </h1>
+
+        <p class="description">
+          A little motivation can change the direction of your entire day.
+        </p>
+
+        <!-- DYNAMIC QUOTE -->
 
         <div class="quote-box">
-          <p class="quote">“{{ quote }}”</p>
+          <span class="quote-mark">“</span>
+
+          <p class="quote" id="quote">{{ quote }}</p>
         </div>
 
-        <a class="button" href="{{ url_for('home', previous=quote) }}">
-          New Quote
-        </a>
+        <!-- ACTION BUTTON -->
 
-        <p class="counter">Total Quotes Available: {{ total_quotes }}</p>
+        <div class="actions">
+          <button class="button" id="newQuote">New Quote ↻</button>
 
-        <p class="footer">Python · Flask · Docker · DevOps</p>
-      </main>
-    </div>
+          <button class="pause-button" id="pauseQuotes" aria-pressed="false">
+            Pause
+          </button>
+        </div>
 
-    <!-- PAGE FOOTER -->
+        <!-- AUTO REFRESH PROGRESS -->
+
+        <div class="progress-track">
+          <div class="progress-bar" id="progressBar"></div>
+        </div>
+
+        <p class="auto-refresh" id="refreshStatus">
+          AUTO REFRESH · EVERY 3 SECONDS
+        </p>
+
+        <!-- QUOTE COUNTER -->
+
+        <div class="quote-info">
+          <div>
+            <h2 id="quoteCount">{{ total_quotes }}</h2>
+            <p>Available Quotes</p>
+          </div>
+
+          <div>
+            <h2>3s</h2>
+            <p>Refresh Interval</p>
+          </div>
+
+          <div>
+            <h2>{{ version }}</h2>
+            <p>Version</p>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <!-- FOOTER -->
 
     <footer class="page-footer" id="about">
-      <p>Designed & Developed by <span>Shani Roy</span></p>
+      <p>
+        Designed & Developed by
+        <span>Shani Roy</span>
+      </p>
 
-      <p>Built with Python, Flask & Docker</p>
+      <p>Python · Flask · Docker · DevOps</p>
     </footer>
+
+    <!-- JAVASCRIPT -->
+
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
   </body>
 </html>
