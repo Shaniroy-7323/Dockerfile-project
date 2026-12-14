@@ -1,18 +1,70 @@
-<main class="card">
-  <p class="label">DAILY QUOTE GENERATOR</p>
-  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}" />
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 
-  <span class="version">Version {{ version }}</span>
+    <title>QuoteFlow | Daily Quote Generator</title>
 
-  <h1>Shani Roy</h1>
+    <link
+      rel="stylesheet"
+      href="{{ url_for('static', filename='style.css') }}"
+    />
+  </head>
 
-  <div class="quote-box">
-    <p class="quote">“{{ quote }}”</p>
-  </div>
+  <body>
+    <!-- NEW NAVBAR -->
 
-  <a class="button" href="{{ url_for('home', previous=quote) }}"> New Quote </a>
+    <header class="navbar">
+      <a class="nav-brand" href="{{ url_for('home') }}">
+        <span class="nav-logo">❝</span>
+        <span>Quote<span class="brand-accent">Flow.</span></span>
+      </a>
 
-  <p class="counter">Total Quotes Available: {{ total_quotes }}</p>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="{{ url_for('home') }}" class="nav-active"> Home </a>
 
-  <p class="footer">Python · Flask · Docker · DevOps</p>
-</main>
+        <a href="#quotes">Quotes</a>
+
+        <a href="#about">About</a>
+      </nav>
+
+      <div class="nav-version">
+        <span class="status-dot"></span>
+        v{{ version }}
+      </div>
+    </header>
+
+    <!-- EXISTING QUOTE CARD -->
+
+    <div class="page-content">
+      <main class="card" id="quotes">
+        <p class="label">DAILY QUOTE GENERATOR</p>
+
+        <span class="version"> Version {{ version }} </span>
+
+        <h1>Shani Roy</h1>
+
+        <div class="quote-box">
+          <p class="quote">“{{ quote }}”</p>
+        </div>
+
+        <a class="button" href="{{ url_for('home', previous=quote) }}">
+          New Quote
+        </a>
+
+        <p class="counter">Total Quotes Available: {{ total_quotes }}</p>
+
+        <p class="footer">Python · Flask · Docker · DevOps</p>
+      </main>
+    </div>
+
+    <!-- PAGE FOOTER -->
+
+    <footer class="page-footer" id="about">
+      <p>Designed & Developed by <span>Shani Roy</span></p>
+
+      <p>Built with Python, Flask & Docker</p>
+    </footer>
+  </body>
+</html>

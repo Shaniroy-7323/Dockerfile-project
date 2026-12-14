@@ -35,7 +35,7 @@ def home():
         "index.html",
         quote=random.choice(available_quotes),
         total_quotes=len(quotes),
-        version="2.0"
+        version="3.0"
     )
 
 if __name__ == "__main__":

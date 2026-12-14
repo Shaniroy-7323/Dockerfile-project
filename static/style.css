@@ -109,3 +109,269 @@ body {
 .button:hover {
     background: #6366f1;
 }
+
+/* =================================
+   VERSION 3 - NAVBAR & UI UPDATE
+================================= */
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: stretch;
+    padding: 0;
+
+    background:
+        radial-gradient(circle at 10% 20%, #312e8155, transparent 40%),
+        radial-gradient(circle at 90% 80%, #4338ca44, transparent 40%),
+        #020617;
+}
+
+
+/* NAVBAR */
+
+.navbar {
+    width: 100%;
+    min-height: 76px;
+    padding: 18px 6%;
+
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+
+    background: rgba(15, 23, 42, 0.85);
+    backdrop-filter: blur(18px);
+
+    border-bottom: 1px solid rgba(129, 140, 248, 0.2);
+
+    box-shadow: 0 5px 25px rgba(0, 0, 0, 0.15);
+}
+
+
+/* BRAND AND LOGO */
+
+.nav-brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -1px;
+}
+
+.nav-logo {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 40px;
+    height: 40px;
+
+    background: linear-gradient(135deg, #818cf8, #4f46e5);
+    border-radius: 12px;
+
+    color: #ffffff;
+    font-size: 28px;
+
+    box-shadow: 0 4px 15px #6366f144;
+}
+
+.brand-accent {
+    color: #a5b4fc;
+}
+
+
+/* NAVIGATION LINKS */
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 35px;
+}
+
+.nav-links a {
+    position: relative;
+    padding: 10px 0;
+
+    text-decoration: none;
+    color: #94a3b8;
+    font-size: 14px;
+    font-weight: 500;
+
+    transition: color 0.3s ease;
+}
+
+.nav-links a:hover,
+.nav-links .nav-active {
+    color: #a5b4fc;
+}
+
+
+/* NAV LINK HOVER ANIMATION */
+
+.nav-links a::after {
+    content: "";
+    position: absolute;
+
+    width: 0;
+    height: 2px;
+
+    left: 0;
+    bottom: 0;
+
+    background: #818cf8;
+    border-radius: 10px;
+
+    transition: width 0.3s ease;
+}
+
+.nav-links a:hover::after,
+.nav-links .nav-active::after {
+    width: 100%;
+}
+
+
+/* VERSION INDICATOR */
+
+.nav-version {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+
+    padding: 8px 15px;
+
+    background: rgba(99, 102, 241, 0.12);
+    border: 1px solid rgba(129, 140, 248, 0.25);
+    border-radius: 30px;
+
+    color: #c7d2fe;
+    font-size: 12px;
+}
+
+.status-dot {
+    width: 8px;
+    height: 8px;
+
+    background: #4ade80;
+    border-radius: 50%;
+
+    box-shadow: 0 0 10px #4ade80;
+}
+
+
+/* MAIN CONTENT ALIGNMENT */
+
+.page-content {
+    flex: 1;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    padding: 50px 20px;
+}
+
+#quotes,
+#about {
+    scroll-margin-top: 140px;
+}
+
+
+/* EXISTING CARD IMPROVEMENT */
+
+.card {
+    background: rgba(30, 41, 59, 0.85);
+    backdrop-filter: blur(15px);
+
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+
+    transition: box-shadow 0.3s ease;
+}
+
+.card:hover {
+    box-shadow: 0 20px 65px rgba(99, 102, 241, 0.15);
+}
+
+.button {
+    background: linear-gradient(135deg, #818cf8, #6366f1);
+    box-shadow: 0 5px 20px #6366f133;
+}
+
+.button:hover {
+    background: linear-gradient(135deg, #6366f1, #4f46e5);
+}
+
+.footer {
+    color: #94a3b8;
+}
+
+
+/* PAGE FOOTER */
+
+.page-footer {
+    text-align: center;
+    padding: 22px 15px;
+
+    border-top: 1px solid rgba(129, 140, 248, 0.15);
+
+    color: #64748b;
+    font-size: 12px;
+    line-height: 1.9;
+}
+
+.page-footer span {
+    color: #a5b4fc;
+    font-weight: 600;
+}
+
+
+/* MOBILE RESPONSIVE NAVBAR */
+
+@media (max-width: 600px) {
+
+    .navbar {
+        flex-wrap: wrap;
+        padding: 15px 20px;
+        gap: 15px;
+    }
+
+    .nav-brand {
+        font-size: 21px;
+    }
+
+    .nav-links {
+        order: 3;
+        width: 100%;
+        justify-content: center;
+        gap: 30px;
+    }
+
+    .nav-version {
+        margin-left: auto;
+    }
+
+    .page-content {
+        padding: 35px 15px;
+    }
+
+    .card {
+        padding: 35px 20px;
+    }
+
+    .quote {
+        font-size: 20px;
+    }
+}
