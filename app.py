@@ -40,7 +40,7 @@ def home():
         "index.html",
         quote=generate_quote(previous),
         total_quotes=len(quotes),
-        version="4.0"
+        version="4.1"
     )
 
 

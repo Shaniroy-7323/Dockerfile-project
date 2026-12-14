@@ -171,11 +171,12 @@ button {
     background-image:
         linear-gradient(
             to right,
-            rgba(8, 14, 22, 0.02) 0%,
-            rgba(8, 14, 22, 0.08) 20%,
-            rgba(8, 14, 22, 0.50) 38%,
-            rgba(8, 14, 22, 0.95) 58%,
-            #080e16 75%
+            rgba(8, 14, 22, 0) 0%,
+            rgba(8, 14, 22, 0) 50%,
+            rgba(8, 14, 22, 0.25) 65%,
+            rgba(8, 14, 22, 0.55) 80%,
+            rgba(8, 14, 22, 0.85) 95%,
+            #080e16 100%
         ),
         url("images/background.jpg");
 
@@ -183,6 +184,7 @@ button {
     background-position: center;
     background-repeat: no-repeat;
 }
+
 
 
 /* LEFT SIDE CAPTION */
@@ -511,5 +513,220 @@ button {
 
     * {
         transition: none !important;
+    }
+}
+
+
+/* =================================
+   NEW CINEMATIC FOREST THEME
+================================= */
+
+:root {
+    --bg: #070E10;
+    --primary: #E2E8E4;
+    --secondary: #A0B3B9;
+    --accent: #B4CDBB;
+    --quote: #D2DFE5;
+    --button: #94B5A0;
+}
+
+/* BACKGROUND */
+
+body {
+    background: var(--bg);
+    color: var(--primary);
+}
+
+.hero-image {
+    background-image:
+        linear-gradient(
+            to right,
+            transparent 0%,
+            transparent 50%,
+            rgba(7, 14, 16, 0.20) 65%,
+            rgba(7, 14, 16, 0.45) 80%,
+            rgba(7, 14, 16, 0.80) 95%,
+            #070E10 100%
+        ),
+        url("images/background.webp");
+
+    background-size: cover;
+    background-position: center;
+    background-repeat: no-repeat;
+}
+
+/* NAVBAR */
+
+.navbar {
+    background: rgba(7, 14, 16, 0.90);
+    border-bottom: 1px solid #B4CDBB22;
+}
+
+.nav-brand {
+    color: var(--primary);
+}
+
+.nav-logo {
+    background: var(--button);
+    color: var(--bg);
+}
+
+.brand-accent {
+    color: var(--accent);
+}
+
+.nav-links a {
+    color: var(--secondary);
+}
+
+.nav-links a:hover,
+.nav-links .nav-active {
+    color: var(--accent);
+}
+
+.nav-links a::after {
+    background: var(--accent);
+}
+
+.nav-version {
+    color: var(--accent);
+    background: #94B5A011;
+    border-color: #94B5A044;
+}
+
+.status-dot {
+    background: var(--accent);
+    box-shadow: 0 0 8px #94B5A055;
+}
+
+/* HEADINGS AND TEXT */
+
+.label {
+    color: var(--accent);
+}
+
+.hero-content h1 {
+    color: var(--primary);
+}
+
+.hero-content h1 span {
+    background: none;
+    color: var(--accent);
+}
+
+.description {
+    color: var(--secondary);
+}
+
+/* QUOTES */
+
+.quote-box {
+    border-left-color: var(--button);
+}
+
+.quote-mark {
+    color: var(--button);
+}
+
+.quote {
+    color: var(--quote);
+    font-family: Georgia, serif;
+    font-style: italic;
+    font-weight: 400;
+    line-height: 1.6;
+}
+
+/* TEXT READABILITY */
+
+.hero-content h1,
+.quote,
+.description,
+.label,
+.quote-info {
+    text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
+}
+
+/* BUTTONS */
+
+.button {
+    background: var(--button);
+    color: var(--bg);
+    box-shadow: none;
+}
+
+.button:hover {
+    background: #C0D8C7;
+    box-shadow: 0 8px 25px #94B5A033;
+}
+
+.pause-button {
+    color: var(--secondary);
+    border-color: #94B5A044;
+}
+
+.pause-button:hover {
+    color: var(--accent);
+    border-color: var(--accent);
+}
+
+.button:focus-visible,
+.pause-button:focus-visible,
+.nav-links a:focus-visible,
+.nav-brand:focus-visible {
+    outline-color: var(--accent);
+}
+
+/* PROGRESS BAR */
+
+.progress-bar {
+    background: linear-gradient(
+        90deg,
+        #628B75,
+        #B4CDBB
+    );
+}
+
+.progress-track {
+    background: #94B5A022;
+}
+
+.auto-refresh {
+    color: var(--secondary);
+}
+
+/* QUOTE INFORMATION */
+
+.quote-info h2 {
+    color: var(--primary);
+}
+
+.quote-info p {
+    color: var(--secondary);
+}
+
+/* FOOTER */
+
+.page-footer {
+    background: var(--bg);
+    color: var(--secondary);
+    border-color: #94B5A022;
+}
+
+.page-footer span {
+    color: var(--accent);
+}
+
+/* MOBILE RESPONSIVE */
+
+@media (max-width: 768px) {
+    .hero-image {
+        background-image:
+            linear-gradient(
+                to bottom,
+                transparent 0%,
+                rgba(7, 14, 16, 0.45) 25%,
+                #070E10 60%
+            ),
+            url("images/background.webp");
     }
 }
